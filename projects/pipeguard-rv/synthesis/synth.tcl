@@ -40,6 +40,8 @@ read_verilog -sv rtl/core/writeback_stage.sv
 read_verilog -sv -I rtl/common rtl/monitors/pc_monitor.sv
 read_verilog -sv -I rtl/common rtl/monitors/branch_monitor.sv
 read_verilog -sv -I rtl/common rtl/monitors/pipeline_monitor.sv
+read_verilog -sv -I rtl/common rtl/monitors/full_monitor.sv
+read_verilog -sv -I rtl/common rtl/top/execute_forwarding_stage_obs.sv
 read_verilog -sv -I rtl/common rtl/top/riscv_pipeline_cpu_obs.sv
 read_verilog -sv -I rtl/common rtl/top/pipeguard_cpu.sv
 

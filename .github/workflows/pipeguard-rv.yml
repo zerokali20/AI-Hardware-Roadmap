@@ -51,12 +51,13 @@ jobs:
           cd projects/pipeguard-rv
           make test CONFIG=b0
 
-      - name: Run M0, M1, M2 Unit, Lock-Step & Fault-Injection Tests
+      - name: Run M0, M1, M2, M3 Unit, Lock-Step & Fault-Injection Tests
         run: |
           cd projects/pipeguard-rv
           make test CONFIG=m0
           make test CONFIG=m1
           make test CONFIG=m2
+          make test CONFIG=m3
 
       - name: Run Verilator Lint
         run: |

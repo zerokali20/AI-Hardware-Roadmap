@@ -58,5 +58,20 @@
     "monitor_module_comb": 969,
     "logic_only_cells_excl_mem": 8798,
     "logic_only_overhead_pct": 14.8714
+  },
+  "m3": {
+    "config": "m3",
+    "total_cells": 79431,
+    "ff_cells": 9931,
+    "comb_cells": 69500,
+    "delta_total_cells": 2186,
+    "delta_ff_cells": 175,
+    "delta_comb_cells": 2011,
+    "overhead_pct": 2.83,
+    "monitor_module_cells": 2191,
+    "monitor_module_ff": 175,
+    "monitor_module_comb": 2015,
+    "logic_only_cells_excl_mem": 9849,
+    "logic_only_overhead_pct": 28.5938
   }
 }

@@ -81,7 +81,13 @@ module riscv_pipeline_cpu_obs (
     output logic        obs_ex_mem_read,
     output logic        obs_ex_mem_write,
     output logic        obs_ex_reg_write,
-    output logic        obs_ex_jump
+    output logic        obs_ex_jump,
+    // EX-stage branch-intent recomputation inputs (M3)
+    output logic [31:0] obs_ex_operand_a,
+    output logic [31:0] obs_ex_rs2_fwd,
+    output logic [31:0] obs_ex_imm,
+    output logic [6:0]  obs_ex_opcode,
+    output logic [2:0]  obs_ex_funct3
 );
 
     // Decode signals
@@ -124,6 +130,8 @@ module riscv_pipeline_cpu_obs (
     logic mem_reg_write, mem_mem_to_reg, mem_jump;
 
     logic [31:0] ex_mem_forward_data;
+    logic [31:0] ex_operand_a, ex_imm_value;
+    logic [6:0]  ex_opcode_value;
 
     // IF + ID, including the register file
     if_id_stage frontend (
@@ -204,7 +212,7 @@ module riscv_pipeline_cpu_obs (
     assign ex_mem_forward_data =
         mem_jump ? mem_link_address : mem_alu_result;
 
-    execute_forwarding_stage execute_unit (
+    execute_forwarding_stage_obs execute_unit (
         .clk(clk),
         .rst(rst),
         .stall(id_ex_stall),
@@ -262,7 +270,10 @@ module riscv_pipeline_cpu_obs (
         .forward_b(forward_b),
         .unresolved_load_dependency(
             unresolved_load_dependency
-        )
+        ),
+        .obs_operand_a(ex_operand_a),
+        .obs_imm_value(ex_imm_value),
+        .obs_opcode_value(ex_opcode_value)
     );
 
     memory_stage memory_unit (
@@ -344,5 +355,10 @@ module riscv_pipeline_cpu_obs (
     assign obs_ex_mem_write       = execute_mem_write;
     assign obs_ex_reg_write       = execute_reg_write;
     assign obs_ex_jump            = execute_jump;
+    assign obs_ex_operand_a       = ex_operand_a;
+    assign obs_ex_rs2_fwd         = store_data;
+    assign obs_ex_imm             = ex_imm_value;
+    assign obs_ex_opcode          = ex_opcode_value;
+    assign obs_ex_funct3          = execute_funct3;
 
 endmodule

@@ -49,6 +49,8 @@ def main():
     args = ap.parse_args()
 
     configs = ["b0", "m0", "m1", "m2"]
+    if (args.synth_dir / "m3_stat.txt").is_file():
+        configs.append("m3")
     summary = {}
     rows = []
     b0_total = None
@@ -60,10 +62,18 @@ def main():
         secs = parse_stat_file(p)
         hier = secs["design hierarchy"]
 
-        # Monitor-only section
+        # Monitor-only section (for M3, full_monitor + its u_m2 pipeline_monitor child)
         mon_sec = {"total": 0, "ff": 0, "comb": 0}
         for name, data in secs.items():
-            if any(k in name for k in ("pc_monitor", "branch_monitor", "pipeline_monitor")):
+            if "full_monitor" in name:
+                u_m2 = next((d for n, d in secs.items() if "pipeline_monitor" in n), {"total": 0, "ff": 0, "comb": 0})
+                mon_sec = {
+                    "total": data["total"] + u_m2["total"],
+                    "ff": data["ff"] + u_m2["ff"],
+                    "comb": data["comb"] + u_m2["comb"],
+                }
+                break
+            elif any(k in name for k in ("pc_monitor", "branch_monitor", "pipeline_monitor")):
                 mon_sec = data
                 break
 

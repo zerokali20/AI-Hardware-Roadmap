@@ -77,8 +77,15 @@ else ifeq ($(CONFIG),m2)
 	         rm -rf "$(TB_DIR)/sim_build/m2_equiv" "$(TB_DIR)/results/m2_equiv.xml"; \
 	         make -C "$(TB_DIR)" SUITE=m2_equiv && \
 	         python3 "$(PROJECT)/scripts/check_results.py" "$(TB_DIR)/results/m2_equiv.xml"'
+else ifeq ($(CONFIG),m3)
+	@echo "=== PipeGuard-RV: M3 Lock-Step & Branch-Intent Fault Tests ==="
+	bash -c 'if [ -f "$(LAB06_VENV)" ]; then source "$(LAB06_VENV)"; fi; \
+	         mkdir -p "$(TB_DIR)/results"; \
+	         rm -rf "$(TB_DIR)/sim_build/m3_equiv" "$(TB_DIR)/results/m3_equiv.xml"; \
+	         make -C "$(TB_DIR)" SUITE=m3_equiv && \
+	         python3 "$(PROJECT)/scripts/check_results.py" "$(TB_DIR)/results/m3_equiv.xml"'
 else
-	@echo "ERROR: Unknown CONFIG=$(CONFIG) (expected b0, m0, m1, or m2)"
+	@echo "ERROR: Unknown CONFIG=$(CONFIG) (expected b0, m0, m1, m2, or m3)"
 	@exit 1
 endif
 
@@ -92,9 +99,9 @@ campaign:
 	bash -c 'if [ -f "$(LAB06_VENV)" ]; then source "$(LAB06_VENV)"; fi; \
 	         python3 "$(PROJECT)/experiments/run_campaign.py" --config "$(PROJECT)/experiments/configs/full.yaml"'
 
-## lint: Run Verilator lint on pipeguard_cpu (B0, M0, M1, M2)
+## lint: Run Verilator lint on pipeguard_cpu (B0, M0, M1, M2, M3)
 lint:
-	cd $(PROJECT) && for cfg in 0 1 2 3; do \
+	cd $(PROJECT) && for cfg in 0 1 2 3 4; do \
 	  verilator --lint-only -Wall -Wno-UNUSEDSIGNAL -Wno-WIDTHEXPAND \
 	    -Irtl/common -GMONITOR_CFG=$$cfg --top-module pipeguard_cpu \
 	    rtl/core/program_counter.sv rtl/core/instruction_memory.sv rtl/core/instruction_fetch.sv \
@@ -105,8 +112,8 @@ lint:
 	    rtl/core/execute_forwarding_stage.sv rtl/core/ex_mem_register.sv \
 	    rtl/core/data_memory.sv rtl/core/memory_stage.sv rtl/core/mem_wb_register.sv \
 	    rtl/core/writeback_stage.sv rtl/monitors/pc_monitor.sv \
-	    rtl/monitors/branch_monitor.sv rtl/monitors/pipeline_monitor.sv \
-	    rtl/top/riscv_pipeline_cpu_obs.sv rtl/top/pipeguard_cpu.sv || exit 1; \
+	    rtl/monitors/branch_monitor.sv rtl/monitors/pipeline_monitor.sv rtl/monitors/full_monitor.sv \
+	    rtl/top/execute_forwarding_stage_obs.sv rtl/top/riscv_pipeline_cpu_obs.sv rtl/top/pipeguard_cpu.sv || exit 1; \
 	done
 
 ## synth: Yosys synthesis for CONFIG=<b0|m0|m1|m2>
@@ -131,14 +138,20 @@ else ifeq ($(CONFIG),m2)
 	mkdir -p $(RESULTS)/synthesis
 	cd $(PROJECT) && MONITOR_CFG=3 CFG_NAME=m2 OUT_DIR=results/synthesis \
 	  yosys -Q -l results/synthesis/m2_synth.log -c synthesis/synth.tcl
+else ifeq ($(CONFIG),m3)
+	@echo "=== PipeGuard-RV: Yosys Synthesis (CONFIG=m3) ==="
+	mkdir -p $(RESULTS)/synthesis
+	cd $(PROJECT) && MONITOR_CFG=4 CFG_NAME=m3 OUT_DIR=results/synthesis \
+	  yosys -Q -l results/synthesis/m3_synth.log -c synthesis/synth.tcl
 else ifeq ($(CONFIG),all)
 	$(MAKE) synth CONFIG=b0
 	$(MAKE) synth CONFIG=m0
 	$(MAKE) synth CONFIG=m1
 	$(MAKE) synth CONFIG=m2
+	$(MAKE) synth CONFIG=m3
 	python3 $(PROJECT)/scripts/parse_synth.py --synth-dir $(RESULTS)/synthesis
 else
-	@echo "ERROR: Unknown CONFIG=$(CONFIG) (expected b0, m0, m1, m2, or all)"
+	@echo "ERROR: Unknown CONFIG=$(CONFIG) (expected b0, m0, m1, m2, m3, or all)"
 	@exit 1
 endif
 

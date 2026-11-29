@@ -62,6 +62,9 @@ module pipeguard_cpu #(
     logic [31:0] obs_branch_target;
     logic [4:0]  obs_ex_rd;
     logic        obs_ex_mem_read, obs_ex_mem_write, obs_ex_reg_write, obs_ex_jump;
+    logic [31:0] obs_ex_operand_a, obs_ex_rs2_fwd, obs_ex_imm;
+    logic [6:0]  obs_ex_opcode;
+    logic [2:0]  obs_ex_funct3;
 
     riscv_pipeline_cpu_obs u_core (
         .clk                    (clk),
@@ -100,7 +103,12 @@ module pipeguard_cpu #(
         .obs_ex_mem_read        (obs_ex_mem_read),
         .obs_ex_mem_write       (obs_ex_mem_write),
         .obs_ex_reg_write       (obs_ex_reg_write),
-        .obs_ex_jump            (obs_ex_jump)
+        .obs_ex_jump            (obs_ex_jump),
+        .obs_ex_operand_a       (obs_ex_operand_a),
+        .obs_ex_rs2_fwd         (obs_ex_rs2_fwd),
+        .obs_ex_imm             (obs_ex_imm),
+        .obs_ex_opcode          (obs_ex_opcode),
+        .obs_ex_funct3          (obs_ex_funct3)
     );
 
     generate
@@ -169,6 +177,43 @@ module pipeguard_cpu #(
                 .id_rs2          (obs_id_rs2),
                 .ex_rd           (obs_ex_rd),
                 .ex_mem_read     (obs_ex_mem_read),
+                .fault_detected  (fault_detected),
+                .fault_sticky    (fault_sticky),
+                .fault_class     (fault_class)
+            );
+        end
+        else if (MONITOR_CFG == `PG_CFG_M3) begin : g_m3
+            full_monitor #(
+                .PC_MIN (32'h0000_0000),
+                .PC_MAX (32'h0000_03FC)
+            ) u_full_monitor (
+                .clk             (clk),
+                .rst             (rst),
+                .fetch_pc        (fetch_pc),
+                .decode_pc       (decode_pc),
+                .execute_pc      (execute_pc),
+                .mem_pc          (mem_pc),
+                .wb_pc           (wb_pc),
+                .branch_redirect (branch_redirect),
+                .pc_target       (obs_pc_target),
+                .branch_taken    (obs_branch_taken),
+                .branch_target   (obs_branch_target),
+                .invalid_branch  (obs_invalid_branch),
+                .alignment_fault (alignment_fault),
+                .load_use_stall  (load_use_stall),
+                .pc_stall        (obs_pc_stall),
+                .id_ex_stall     (obs_id_ex_stall),
+                .id_ex_flush     (obs_id_ex_flush),
+                .id_opcode       (obs_id_opcode),
+                .id_rs1          (obs_id_rs1),
+                .id_rs2          (obs_id_rs2),
+                .ex_rd           (obs_ex_rd),
+                .ex_mem_read     (obs_ex_mem_read),
+                .ex_operand_a    (obs_ex_operand_a),
+                .ex_rs2_fwd      (obs_ex_rs2_fwd),
+                .ex_imm          (obs_ex_imm),
+                .ex_opcode       (obs_ex_opcode),
+                .ex_funct3       (obs_ex_funct3),
                 .fault_detected  (fault_detected),
                 .fault_sticky    (fault_sticky),
                 .fault_class     (fault_class)
