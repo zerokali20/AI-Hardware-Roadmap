@@ -43,11 +43,12 @@ CORE_SRCS := \
 	$(CORE)/riscv_pipeline_cpu.sv
 
 COMMON_SRCS :=
-TOP_SRCS    := $(TOP)/riscv_pipeline_cpu_obs.sv $(TOP)/pipeguard_cpu.sv
+TOP_SRCS    := $(TOP)/execute_forwarding_stage_obs.sv $(TOP)/riscv_pipeline_cpu_obs.sv $(TOP)/pipeguard_cpu.sv
+MON_ALL     := $(MON)/pc_monitor.sv $(MON)/branch_monitor.sv $(MON)/pipeline_monitor.sv $(MON)/full_monitor.sv
 COMPILE_ARGS += -I$(COMMON)
 
 ifeq ($(SUITE),b0_equiv)
-  VERILOG_SOURCES     := $(CORE_SRCS) $(COMMON_SRCS) $(TOP_SRCS) $(TB_HDL)/tb_lockstep.sv
+  VERILOG_SOURCES     := $(CORE_SRCS) $(COMMON_SRCS) $(MON_ALL) $(TOP_SRCS) $(TB_HDL)/tb_lockstep.sv
   COCOTB_TOPLEVEL     := tb_lockstep
   COCOTB_TEST_MODULES := test_b0_equivalence
   COMPILE_ARGS        += -Ptb_lockstep.MONITOR_CFG=0
@@ -56,7 +57,7 @@ else ifeq ($(SUITE),pc_mon)
   COCOTB_TOPLEVEL     := pc_monitor
   COCOTB_TEST_MODULES := test_pc_monitor
 else ifeq ($(SUITE),m0_equiv)
-  VERILOG_SOURCES     := $(CORE_SRCS) $(COMMON_SRCS) $(MON)/pc_monitor.sv $(TOP_SRCS) $(TB_HDL)/tb_lockstep.sv
+  VERILOG_SOURCES     := $(CORE_SRCS) $(COMMON_SRCS) $(MON_ALL) $(TOP_SRCS) $(TB_HDL)/tb_lockstep.sv
   COCOTB_TOPLEVEL     := tb_lockstep
   COCOTB_TEST_MODULES := test_m0_integration
   COMPILE_ARGS        += -Ptb_lockstep.MONITOR_CFG=1
@@ -69,35 +70,45 @@ else ifeq ($(SUITE),pipe_mon)
   COCOTB_TOPLEVEL     := pipeline_monitor
   COCOTB_TEST_MODULES := test_pipeline_monitor
 else ifeq ($(SUITE),m1_equiv)
-  VERILOG_SOURCES     := $(CORE_SRCS) $(COMMON_SRCS) $(MON)/pc_monitor.sv $(MON)/branch_monitor.sv $(MON)/pipeline_monitor.sv $(TOP_SRCS) $(TB_HDL)/tb_lockstep.sv
+  VERILOG_SOURCES     := $(CORE_SRCS) $(COMMON_SRCS) $(MON_ALL) $(TOP_SRCS) $(TB_HDL)/tb_lockstep.sv
   COCOTB_TOPLEVEL     := tb_lockstep
   COCOTB_TEST_MODULES := test_m1_integration
   COMPILE_ARGS        += -Ptb_lockstep.MONITOR_CFG=2
 else ifeq ($(SUITE),m2_equiv)
-  VERILOG_SOURCES     := $(CORE_SRCS) $(COMMON_SRCS) $(MON)/pc_monitor.sv $(MON)/branch_monitor.sv $(MON)/pipeline_monitor.sv $(TOP_SRCS) $(TB_HDL)/tb_lockstep.sv
+  VERILOG_SOURCES     := $(CORE_SRCS) $(COMMON_SRCS) $(MON_ALL) $(TOP_SRCS) $(TB_HDL)/tb_lockstep.sv
   COCOTB_TOPLEVEL     := tb_lockstep
   COCOTB_TEST_MODULES := test_m2_integration
   COMPILE_ARGS        += -Ptb_lockstep.MONITOR_CFG=3
 else ifeq ($(SUITE),campaign_b0)
-  VERILOG_SOURCES     := $(CORE_SRCS) $(COMMON_SRCS) $(MON)/pc_monitor.sv $(MON)/branch_monitor.sv $(MON)/pipeline_monitor.sv $(TOP_SRCS) $(TB_HDL)/tb_lockstep.sv
+  VERILOG_SOURCES     := $(CORE_SRCS) $(COMMON_SRCS) $(MON_ALL) $(TOP_SRCS) $(TB_HDL)/tb_lockstep.sv
   COCOTB_TOPLEVEL     := tb_lockstep
   COCOTB_TEST_MODULES := fault_campaign_tb
   COMPILE_ARGS        += -Ptb_lockstep.MONITOR_CFG=0
 else ifeq ($(SUITE),campaign_m0)
-  VERILOG_SOURCES     := $(CORE_SRCS) $(COMMON_SRCS) $(MON)/pc_monitor.sv $(MON)/branch_monitor.sv $(MON)/pipeline_monitor.sv $(TOP_SRCS) $(TB_HDL)/tb_lockstep.sv
+  VERILOG_SOURCES     := $(CORE_SRCS) $(COMMON_SRCS) $(MON_ALL) $(TOP_SRCS) $(TB_HDL)/tb_lockstep.sv
   COCOTB_TOPLEVEL     := tb_lockstep
   COCOTB_TEST_MODULES := fault_campaign_tb
   COMPILE_ARGS        += -Ptb_lockstep.MONITOR_CFG=1
 else ifeq ($(SUITE),campaign_m1)
-  VERILOG_SOURCES     := $(CORE_SRCS) $(COMMON_SRCS) $(MON)/pc_monitor.sv $(MON)/branch_monitor.sv $(MON)/pipeline_monitor.sv $(TOP_SRCS) $(TB_HDL)/tb_lockstep.sv
+  VERILOG_SOURCES     := $(CORE_SRCS) $(COMMON_SRCS) $(MON_ALL) $(TOP_SRCS) $(TB_HDL)/tb_lockstep.sv
   COCOTB_TOPLEVEL     := tb_lockstep
   COCOTB_TEST_MODULES := fault_campaign_tb
   COMPILE_ARGS        += -Ptb_lockstep.MONITOR_CFG=2
 else ifeq ($(SUITE),campaign_m2)
-  VERILOG_SOURCES     := $(CORE_SRCS) $(COMMON_SRCS) $(MON)/pc_monitor.sv $(MON)/branch_monitor.sv $(MON)/pipeline_monitor.sv $(TOP_SRCS) $(TB_HDL)/tb_lockstep.sv
+  VERILOG_SOURCES     := $(CORE_SRCS) $(COMMON_SRCS) $(MON_ALL) $(TOP_SRCS) $(TB_HDL)/tb_lockstep.sv
   COCOTB_TOPLEVEL     := tb_lockstep
   COCOTB_TEST_MODULES := fault_campaign_tb
   COMPILE_ARGS        += -Ptb_lockstep.MONITOR_CFG=3
+else ifeq ($(SUITE),m3_equiv)
+  VERILOG_SOURCES     := $(CORE_SRCS) $(COMMON_SRCS) $(MON_ALL) $(TOP_SRCS) $(TB_HDL)/tb_lockstep.sv
+  COCOTB_TOPLEVEL     := tb_lockstep
+  COCOTB_TEST_MODULES := test_m3_integration
+  COMPILE_ARGS        += -Ptb_lockstep.MONITOR_CFG=4
+else ifeq ($(SUITE),campaign_m3)
+  VERILOG_SOURCES     := $(CORE_SRCS) $(COMMON_SRCS) $(MON_ALL) $(TOP_SRCS) $(TB_HDL)/tb_lockstep.sv
+  COCOTB_TOPLEVEL     := tb_lockstep
+  COCOTB_TEST_MODULES := fault_campaign_tb
+  COMPILE_ARGS        += -Ptb_lockstep.MONITOR_CFG=4
 else
   $(error Unknown SUITE=$(SUITE))
 endif

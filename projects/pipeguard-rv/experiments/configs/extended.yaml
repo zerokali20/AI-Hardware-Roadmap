@@ -1,0 +1,29 @@
+{
+  "campaign_name": "extended",
+  "config_version": "1.1",
+  "seed": 20261130,
+  "configs": ["b0", "m0", "m1", "m2", "m3"],
+  "workloads": [
+    "sequential",
+    "conditional_branch",
+    "loop",
+    "jal_jalr",
+    "load_use_hazard",
+    "pipeline_flush",
+    "mixed",
+    "iot_controller"
+  ],
+  "injections_per_target_per_workload": 2,
+  "fault_targets": [
+    {"id": "pc_misaligned", "category": "pc", "signal": "pc", "bits": [0, 1], "fault_model": "single_transient"},
+    {"id": "pc_oob", "category": "pc", "signal": "pc", "bits": [10], "fault_model": "single_transient"},
+    {"id": "pc_inrange", "category": "pc", "signal": "pc", "bits": [2, 3, 4], "fault_model": "single_transient"},
+    {"id": "pc_multibit_2b", "category": "pc", "signal": "pc", "bit_masks": [12, 20, 1026], "fault_model": "multi_bit_transient"},
+    {"id": "branch_redirect", "category": "branch_control", "signal": "branch_redirect", "bits": [0], "fault_model": "single_transient"},
+    {"id": "branch_taken", "category": "branch_control", "signal": "branch_taken", "bits": [0], "fault_model": "single_transient"},
+    {"id": "branch_target", "category": "branch_control", "signal": "branch_target", "bits": [2, 3], "fault_model": "single_transient"},
+    {"id": "pc_stall_persist3", "category": "pipeline_control", "signal": "pc_stall", "bits": [0], "duration_cycles": 3, "fault_model": "persistent_3cyc"},
+    {"id": "load_use_stall", "category": "pipeline_control", "signal": "load_use_stall", "bits": [0], "fault_model": "single_transient"},
+    {"id": "id_ex_flush", "category": "pipeline_control", "signal": "id_ex_flush", "bits": [0], "fault_model": "single_transient"}
+  ]
+}

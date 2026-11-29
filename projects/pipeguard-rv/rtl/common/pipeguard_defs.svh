@@ -18,6 +18,7 @@
 `define PG_CFG_M0 1  // PC-based monitor          (Phase 3)
 `define PG_CFG_M1 2  // branch-aware monitor      (Phase 4)
 `define PG_CFG_M2 3  // pipeline-aware monitor    (Phase 4)
+`define PG_CFG_M3 4  // full branch+pipeline mon  (Extension)
 
 // ---- Alarm classification ---------------------------------------------------
 `define PG_FAULT_CLASS_W 4

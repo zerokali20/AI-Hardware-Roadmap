@@ -5,6 +5,20 @@ Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [1.1.0] — 2026-11-30 — Research Extensions: `M3` Independent Branch-Intent Monitor & Multi-Bit / Persistent Faults
+
+### Added
+- `rtl/top/execute_forwarding_stage_obs.sv`, `rtl/monitors/full_monitor.sv` (`M3`, `MONITOR_CFG=4`): Independent EX-stage branch-comparator/target recomputation closing M2's `branch_control` gap.
+- `tb/test_m3_integration.py`: Lock-step zero-FP + direct `branch_taken` and `branch_target` fault tests.
+- `experiments/configs/extended.yaml`, `simulation/fault_campaign_tb.py`, `experiments/run_campaign.py`: Added multi-bit (`2b`) transient and 3-cycle persistent fault models across `B0..M3`.
+- `results/processed/campaign_summary_extended.{csv,json}`, `results/raw/phase10_m3_and_extended_campaign.md`.
+
+### Verified
+- `make test CONFIG=m3`, `make lint` (`MONITOR_CFG=0..4`), `make synth CONFIG=m3` (`79,431` cells, +2.83% total / +28.59% logic-only).
+- Extended campaign (800 experiments): `B0` 0.00%, `M0` 27.01%, `M1` 56.93%, `M2` 85.40%, `M3` **100.00%** (0.00% FPR).
+
+---
+
 ## [1.0.0] — 2026-11-28 — Phase 9: Reproducibility Package & v1.0.0 Release
 
 ### Added

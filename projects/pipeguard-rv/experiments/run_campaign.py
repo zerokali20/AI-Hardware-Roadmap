@@ -31,11 +31,18 @@ def build_schedule(cfg: dict) -> dict:
 
     for wname in cfg["workloads"]:
         w = WORKLOADS[wname]
-        # Avoid injecting in cycle 0 (reset boundary) or last 2 cycles (no time to manifest)
-        lo, hi = 1, max(2, w["cycles"] - 3)
+        # Avoid injecting in cycle 0 (reset boundary) or last 3 cycles (no time to manifest)
+        lo, hi = 1, max(2, w["cycles"] - 4)
         for ft in cfg["fault_targets"]:
+            fmodel = ft.get("fault_model", "single_transient")
+            duration = ft.get("duration_cycles", 1)
             for _ in range(n_inj):
-                bit_idx = rng.choice(ft["bits"])
+                if "bit_masks" in ft:
+                    bit_mask = rng.choice(ft["bit_masks"])
+                    bit_idx = (bit_mask & -bit_mask).bit_length() - 1
+                else:
+                    bit_idx = rng.choice(ft["bits"])
+                    bit_mask = 1 << bit_idx
                 inj_cyc = rng.randint(lo, hi)
                 exp_seed = rng.randint(1, 2**31 - 1)
                 exp_idx += 1
@@ -43,10 +50,13 @@ def build_schedule(cfg: dict) -> dict:
                     "experiment_id": f"{cfg['campaign_name']}_{exp_idx:04d}",
                     "seed": exp_seed,
                     "workload": wname,
+                    "fault_model": fmodel,
                     "fault_category": ft["category"],
                     "fault_target": ft["id"],
                     "signal": ft["signal"],
                     "bit_idx": bit_idx,
+                    "bit_mask": bit_mask,
+                    "duration_cycles": duration,
                     "inject_cycle": inj_cyc,
                 })
 

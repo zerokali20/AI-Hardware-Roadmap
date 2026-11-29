@@ -157,10 +157,12 @@ async def run_fault_campaign(dut):
         "config",
         "config_version",
         "workload",
+        "fault_model",
         "fault_category",
         "fault_target",
         "signal",
         "bit_idx",
+        "duration_cycles",
         "inject_cycle",
         "activated",
         "relevant_deviation",
@@ -180,6 +182,9 @@ async def run_fault_campaign(dut):
             g = golden[wname]
             inj_cyc = exp["inject_cycle"]
             bit_idx = exp["bit_idx"]
+            fault_mask = exp.get("bit_mask", 1 << bit_idx)
+            duration = exp.get("duration_cycles", 1)
+            fmodel = exp.get("fault_model", "single_transient")
             sig_handle = resolve_target(dut, exp["signal"])
 
             if sig_handle is None or inj_cyc >= w["cycles"]:
@@ -189,10 +194,12 @@ async def run_fault_campaign(dut):
                     "config": cfg_name,
                     "config_version": cfg_version,
                     "workload": wname,
+                    "fault_model": fmodel,
                     "fault_category": exp["fault_category"],
                     "fault_target": exp["fault_target"],
                     "signal": exp["signal"],
                     "bit_idx": bit_idx,
+                    "duration_cycles": duration,
                     "inject_cycle": inj_cyc,
                     "activated": 0,
                     "relevant_deviation": 0,
@@ -210,10 +217,11 @@ async def run_fault_campaign(dut):
             forced = False
 
             for cyc in range(w["cycles"]):
-                if cyc == inj_cyc:
+                if inj_cyc <= cyc < inj_cyc + duration:
                     orig_val = int(sig_handle.value)
-                    new_val = orig_val ^ (1 << bit_idx)
-                    activated = 1 if new_val != orig_val else 0
+                    new_val = orig_val ^ fault_mask
+                    if new_val != orig_val:
+                        activated = 1
                     sig_handle.value = Force(new_val)
                     forced = True
                     await Timer(1, unit="ns")
@@ -226,10 +234,13 @@ async def run_fault_campaign(dut):
 
                 await tick(dut)
 
-                if forced:
+                if forced and (cyc + 1 >= inj_cyc + duration):
                     sig_handle.value = Release()
                     forced = False
                     await Timer(1, unit="ns")
+
+            if forced:
+                sig_handle.value = Release()
 
             rf, dmem = snapshot_arch(dut)
             if rf != g["rf"] or dmem != g["dmem"]:
@@ -257,10 +268,12 @@ async def run_fault_campaign(dut):
                 "config": cfg_name,
                 "config_version": cfg_version,
                 "workload": wname,
+                "fault_model": fmodel,
                 "fault_category": exp["fault_category"],
                 "fault_target": exp["fault_target"],
                 "signal": exp["signal"],
                 "bit_idx": bit_idx,
+                "duration_cycles": duration,
                 "inject_cycle": inj_cyc,
                 "activated": activated,
                 "relevant_deviation": deviation,
