@@ -28,7 +28,7 @@ fi
 
 run_one() {
     local cfg="$1"
-    local mon_sv="$2"
+    local mon_svs="$2"
     local top="$3"
 
     for mode in 0 1; do
@@ -38,7 +38,7 @@ run_one() {
 
         echo "=== Formal BMC: ${cfg} (${tag}, ASSUME_CLEAN=${mode}, depth=${DEPTH}) ==="
         yosys -Q -T -l "$log" -p "
-            read_verilog -sv -formal -I${PROJ_DIR}/rtl/common ${PROJ_DIR}/rtl/monitors/${mon_sv} ${SCRIPT_DIR}/${top}.sv
+            read_verilog -sv -formal -I${PROJ_DIR}/rtl/common ${mon_svs} ${SCRIPT_DIR}/${top}.sv
             chparam -set ASSUME_CLEAN ${mode} ${top}
             prep -top ${top}
             ${LOWER_CMD}
@@ -52,16 +52,18 @@ run_one() {
 }
 
 case "$TARGET" in
-    m0) run_one m0 pc_monitor.sv m0_formal ;;
-    m1) run_one m1 branch_monitor.sv m1_formal ;;
-    m2) run_one m2 pipeline_monitor.sv m2_formal ;;
+    m0) run_one m0 "${PROJ_DIR}/rtl/monitors/pc_monitor.sv" m0_formal ;;
+    m1) run_one m1 "${PROJ_DIR}/rtl/monitors/branch_monitor.sv" m1_formal ;;
+    m2) run_one m2 "${PROJ_DIR}/rtl/monitors/pipeline_monitor.sv" m2_formal ;;
+    m3) run_one m3 "${PROJ_DIR}/rtl/monitors/pipeline_monitor.sv ${PROJ_DIR}/rtl/monitors/full_monitor.sv" m3_formal ;;
     all)
-        run_one m0 pc_monitor.sv m0_formal
-        run_one m1 branch_monitor.sv m1_formal
-        run_one m2 pipeline_monitor.sv m2_formal
+        run_one m0 "${PROJ_DIR}/rtl/monitors/pc_monitor.sv" m0_formal
+        run_one m1 "${PROJ_DIR}/rtl/monitors/branch_monitor.sv" m1_formal
+        run_one m2 "${PROJ_DIR}/rtl/monitors/pipeline_monitor.sv" m2_formal
+        run_one m3 "${PROJ_DIR}/rtl/monitors/pipeline_monitor.sv ${PROJ_DIR}/rtl/monitors/full_monitor.sv" m3_formal
         ;;
     *)
-        echo "ERROR: unknown formal config '$TARGET' (use m0, m1, m2, or all)"
+        echo "ERROR: unknown formal config '$TARGET' (use m0, m1, m2, m3, or all)"
         exit 1
         ;;
 esac

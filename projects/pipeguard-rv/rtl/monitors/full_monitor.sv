@@ -97,6 +97,8 @@ module full_monitor #(
     logic        branch_taken_err;
     logic        branch_target_err;
     logic [`PG_FAULT_CLASS_W-1:0] ext_class;
+    logic                         ext_fault_sticky;
+    logic [`PG_FAULT_CLASS_W-1:0] ext_fault_class;
 
     always_comb begin
         exp_branch_taken   = 1'b0;
@@ -156,14 +158,20 @@ module full_monitor #(
             ext_class = `PG_FC_NONE;
     end
 
+    assign fault_class = ext_fault_sticky ? ext_fault_class : m2_class;
+
     always_ff @(posedge clk) begin
         if (rst) begin
-            fault_sticky <= 1'b0;
-            fault_class  <= `PG_FC_NONE;
+            fault_sticky     <= 1'b0;
+            ext_fault_sticky <= 1'b0;
+            ext_fault_class  <= `PG_FC_NONE;
         end
         else if (fault_detected && !fault_sticky) begin
             fault_sticky <= 1'b1;
-            fault_class  <= m2_detected ? (m2_sticky ? m2_class : ext_class) : ext_class;
+            if (branch_taken_err || branch_target_err) begin
+                ext_fault_sticky <= 1'b1;
+                ext_fault_class  <= ext_class;
+            end
         end
     end
 
