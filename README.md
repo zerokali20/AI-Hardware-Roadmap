@@ -155,6 +155,7 @@ AI-Hardware-Roadmap/
 │   └── 07-fpga-ai/
 │
 ├── projects/
+│   ├── pipeguard-rv/
 │   ├── verified-riscv/
 │   ├── quantized-accelerator/
 │   ├── accelerator-benchmark/
@@ -335,6 +336,18 @@ Experiments will investigate:
 - Latency
 - Throughput
 - Energy estimates
+
+---
+
+### 5️⃣ PipeGuard-RV — Pipeline-Aware RISC-V Fault Detection
+
+Lightweight, passive hardware monitors (`M0`–`M3`) for detecting control-flow and pipeline-control faults in a 5-stage RV32I processor:
+
+- **Configurations:** `B0` (baseline), `M0` (PC alignment/bounds), `M1` (branch-aware), `M2` (pipeline-aware), `M3` (independent EX-stage branch-intent)
+- **Verification:** 30 unmodified Lab 06 suites (319/319 PASS), cycle-exact lock-step equivalence, Verilator 5.020 lint, and 25-cycle Yosys SAT BMC
+- **Evaluation:** Controlled RTL fault-injection campaigns (`smoke`, `full`, `extended`) and Yosys 0.33 generic cell synthesis
+
+See [projects/pipeguard-rv/README.md](projects/pipeguard-rv/README.md) for architecture, results, and reproduction commands.
 
 ---
 

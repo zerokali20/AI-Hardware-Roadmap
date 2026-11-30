@@ -1,0 +1,22 @@
+[tasks]
+invariants
+clean
+
+[options]
+mode bmc
+depth 25
+
+[engines]
+smtbmc z3
+
+[script]
+read_verilog -sv -formal -I../rtl/common pipeguard_defs.svh pipeline_monitor.sv full_monitor.sv m3_formal.sv
+invariants: chparam -set ASSUME_CLEAN 0 m3_formal
+clean:      chparam -set ASSUME_CLEAN 1 m3_formal
+prep -top m3_formal
+
+[files]
+../rtl/common/pipeguard_defs.svh
+../rtl/monitors/pipeline_monitor.sv
+../rtl/monitors/full_monitor.sv
+m3_formal.sv
