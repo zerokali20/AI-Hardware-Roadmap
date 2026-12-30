@@ -1,0 +1,6 @@
+config,total_trials,masked,relevant_deviations,detected_deviations,undetected_deviations,undetected_sdc,undetected_crash_hang,coverage_pct,fpr_pct,latency_mean,latency_min,latency_max
+B0,270,43,227,0,227,52,65,0.0,0.0,,,
+M0,270,43,227,61,166,52,4,26.87,0.0,4.7,1,227
+M1,270,43,227,97,130,34,1,42.73,0.0,3.33,1,227
+M2,270,43,227,195,32,5,0,85.9,0.0,1,1,1
+M3,270,43,227,227,0,0,0,100.0,0.0,1,1,1

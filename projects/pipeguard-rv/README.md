@@ -24,13 +24,13 @@ PipeGuard-RV is a reproducible hardware security and fault-tolerance research fr
 - **Formal Verification:** 25-cycle Yosys 0.33 SAT Bounded Model Checking (`make formal`) passes across all monitor configurations (`invariants` + `clean` zero-FP proofs).
 - **Fault-Free False-Positive Rate:** `0.00%` across all configurations (25 lock-step programs + 450 fault-free cycles per config across 8 workloads).
 
-| Config | `full` Coverage ($N=185$, 1-bit) | `extended` Coverage ($N=137$, 1-bit/2-bit/3-cyc) | Yosys Cells (`synth -noabc`) | Total Overhead | Monitor Cells | Logic-Only Overhead (excl. mem) |
-|---|---:|---:|---:|---:|---:|---:|
-| `B0` | 0.00% | 0.00% | 77,245 | — | 0 | — |
-| `M0` | 25.95% | 27.01% | 77,350 | +0.14% | 104 | +1.36% |
-| `M1` | 51.89% | 56.93% | 77,803 | +0.72% | 557 | +7.27% |
-| `M2` | 84.32% | 85.40% | 78,380 | +1.47% | 1,139 | +14.87% |
-| `M3` | — | **100.00%** | 79,431 | +2.83% | 2,191 | +28.59% |
+| Config | `full` Coverage ($N=185$, 1-bit) | `extended` Coverage ($N=137$, 1-bit/2-bit/3-cyc) | Verilator Real-C ($N=227$, 5 C benches) | Yosys Cells (`synth -noabc`) | Total Overhead | Monitor Cells | Logic-Only Overhead (excl. mem) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `B0` | 0.00% | 0.00% | 0.00% (52 SDC, 65 crash) | 77,245 | — | 0 | — |
+| `M0` | 25.95% | 27.01% | 26.87% (52 SDC, 4 crash) | 77,350 | +0.14% | 104 | +1.36% |
+| `M1` | 51.89% | 56.93% | 42.73% (34 SDC, 1 crash) | 77,803 | +0.72% | 557 | +7.27% |
+| `M2` | 84.32% | 85.40% | 85.90% (5 SDC, 0 crash) | 78,380 | +1.47% | 1,139 | +14.87% |
+| `M3` | — | **100.00%** | **100.00%** (0 SDC, 0 crash) | 79,431 | +2.83% | 2,191 | +28.59% |
 
 *(Note: Yosys `-noabc` counts reflect technology-independent generic cells, not physical silicon area, LUTs, timing, or power.)*
 
@@ -63,7 +63,11 @@ make smoke
 make campaign
 make analyze
 
-# 6. End-to-end reproduction
+# 6. Bare-metal RV32I C benchmarks & fast Verilator fault-injection campaign
+make verilator-c
+make verilator-campaign
+
+# 7. End-to-end reproduction
 make reproduce
 ```
 
@@ -96,6 +100,8 @@ projects/pipeguard-rv/
 │   └── test_*.py                   # Monitor unit and integration testbenches
 │
 ├── simulation/fault_campaign_tb.py # Golden-trace cocotb fault-injection harness
+├── sw/                             # Bare-metal RV32I C runtime (crt0.S, link.ld, bin2hex.py) & 5 C benchmarks
+├── sim/verilator/                  # Native Verilator C++ runner & 1,350-trial C fault-injection campaign
 ├── workloads/workloads.py          # 8 deterministic RV32I workloads (incl. iot_controller)
 ├── experiments/
 │   ├── configs/{smoke,full,extended}.yaml
