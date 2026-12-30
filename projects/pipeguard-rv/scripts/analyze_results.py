@@ -30,6 +30,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--proj-dir", type=Path, default=Path("."))
     ap.add_argument("--campaign", default="extended", help="Campaign name (extended or full)")
+    ap.add_argument("--synth-json", type=Path, default=None, help="Optional override for synth_summary.json")
     args = ap.parse_args()
 
     proj = args.proj_dir
@@ -43,7 +44,8 @@ def main():
         camp_path = proj / "results" / "processed" / "campaign_summary_full.json"
 
     camp_json = json.loads(camp_path.read_text())
-    synth_json = json.loads((proj / "results" / "synthesis" / "synth_summary.json").read_text())
+    synth_path = args.synth_json or (proj / "results" / "synthesis" / "synth_summary.json")
+    synth_json = json.loads(synth_path.read_text())
     active_cfgs = [c for c in CONFIGS if c in camp_json["by_config"]]
     active_labels = [LABELS[CONFIGS.index(c)] for c in active_cfgs]
     active_colors = [COLORS[CONFIGS.index(c)] for c in active_cfgs]
@@ -63,19 +65,21 @@ def main():
     })
 
     # 1. Detection coverage by monitoring configuration
+    camp_label = "Extended Campaign" if camp_name == "extended" else "Full Campaign"
     by_cfg = camp_json["by_config"]
     covs = [100.0 * by_cfg[c]["detection_coverage"] for c in active_cfgs]
     rels = [by_cfg[c]["relevant_deviations"] for c in active_cfgs]
     dets = [by_cfg[c]["detected_deviation"] for c in active_cfgs]
 
-    fig, ax = plt.subplots(figsize=(7.2, 4.3))
+    fig, ax = plt.subplots(figsize=(7.8, 4.4))
     bars = ax.bar(active_labels, covs, color=active_colors, edgecolor="black", linewidth=0.6)
     for b, d, r, cov in zip(bars, dets, rels, covs):
         ax.text(b.get_x() + b.get_width() / 2, cov + 2.0,
                 f"{cov:.1f}%\n({d}/{r})", ha="center", va="bottom", fontsize=9)
-    ax.set_ylim(0, 115)
+    ax.set_ylim(0, 118)
     ax.set_ylabel("Detection Coverage (%)")
-    ax.set_title(f"Detection Coverage by Monitor Configuration (Full Campaign, N={rels[0]} relevant deviations)")
+    ax.set_title(f"Detection Coverage by Configuration ({camp_label}, N={rels[0]})")
+    ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
     fig.savefig(fig_dir / "fig1_coverage_by_config.png")
     plt.close(fig)
@@ -89,7 +93,7 @@ def main():
     ]
     x = np.arange(len(cats))
     width = 0.16
-    fig, ax = plt.subplots(figsize=(8.0, 4.5))
+    fig, ax = plt.subplots(figsize=(8.4, 4.8))
     for i, c in enumerate(active_cfgs):
         vals = [100.0 * camp_json["by_config_category"][f"{c}:{cat}"]["detection_coverage"] for cat in cats]
         bars = ax.bar(x + (i - (len(active_cfgs) - 1) / 2.0) * width, vals, width, label=c.upper(),
@@ -99,10 +103,11 @@ def main():
                 ax.text(b.get_x() + b.get_width() / 2, v + 1.8, f"{v:.0f}%", ha="center", va="bottom", fontsize=8)
     ax.set_xticks(x)
     ax.set_xticklabels(cat_labels)
-    ax.set_ylim(0, 115)
+    ax.set_ylim(0, 116)
     ax.set_ylabel("Detection Coverage (%)")
-    ax.set_title("Detection Coverage by Fault Category (Full Campaign)")
-    ax.legend(ncol=4, loc="upper left")
+    ax.set_title(f"Detection Coverage by Fault Category ({camp_label})", pad=28)
+    ax.legend(ncol=len(active_cfgs), loc="upper center", bbox_to_anchor=(0.5, 1.11), frameon=False)
+    ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
     fig.savefig(fig_dir / "fig2_coverage_by_category.png")
     plt.close(fig)
@@ -161,21 +166,22 @@ def main():
     ovh_pct = [synth_json[c]["overhead_pct"] for c in active_cfgs]
     logic_ovh_pct = [synth_json[c]["logic_only_overhead_pct"] for c in active_cfgs]
 
-    fig, ax = plt.subplots(figsize=(7.5, 4.3))
+    fig, ax = plt.subplots(figsize=(8.6, 4.5))
     bars = ax.bar(active_labels, delta_cells, color=active_colors, edgecolor="black", linewidth=0.6)
     for b, dc, pct, lpct in zip(bars, delta_cells, ovh_pct, logic_ovh_pct):
-        ax.text(b.get_x() + b.get_width() / 2, dc + 25,
-                f"+{dc} cells\n({pct:.2f}% total / {lpct:.2f}% logic)",
+        ax.text(b.get_x() + b.get_width() / 2, dc + 35,
+                f"+{dc} cells\n({pct:.2f}% total\n{lpct:.2f}% logic)",
                 ha="center", va="bottom", fontsize=8)
-    ax.set_ylim(0, max(delta_cells) * 1.28)
+    ax.set_ylim(0, max(delta_cells) * 1.32)
     ax.set_ylabel("Additional Yosys Generic Cells vs. B0")
     ax.set_title("Hardware Resource Overhead vs. B0 (Yosys 0.33, synth -noabc)")
+    ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
     fig.savefig(fig_dir / "fig5_hardware_overhead.png")
     plt.close(fig)
 
     # 6. Coverage vs. hardware-cost trade-off
-    fig, ax = plt.subplots(figsize=(7.0, 4.4))
+    fig, ax = plt.subplots(figsize=(7.6, 4.5))
     for i, c in enumerate(active_cfgs):
         cost = synth_json[c]["overhead_pct"]
         cov = 100.0 * by_cfg[c]["detection_coverage"]
@@ -184,17 +190,18 @@ def main():
             f"{c.upper()} ({cov:.1f}%, +{cost:.2f}%)",
             (cost, cov),
             textcoords="offset points",
-            xytext=(8, -4 if i == 0 else (-12 if i == len(active_cfgs) - 1 else 6)),
+            xytext=(8, -4 if i == 0 else (-14 if i == len(active_cfgs) - 1 else 6)),
             fontsize=9,
         )
     ax.plot([synth_json[c]["overhead_pct"] for c in active_cfgs],
             [100.0 * by_cfg[c]["detection_coverage"] for c in active_cfgs],
             linestyle="--", color="#94a3b8", zorder=2)
-    ax.set_xlim(-0.1, max(ovh_pct) + 0.85)
-    ax.set_ylim(-5, 110)
+    ax.set_xlim(-0.1, max(ovh_pct) + 1.05)
+    ax.set_ylim(-5, 112)
     ax.set_xlabel("Total Generic Cell Overhead vs. B0 (%)")
     ax.set_ylabel(f"Detection Coverage (%, N={rels[0]})")
-    ax.set_title("Control-Flow Fault Coverage vs. Hardware Overhead Trade-off")
+    ax.set_title(f"Control-Flow Fault Coverage vs. Hardware Overhead ({camp_label})")
+    ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
     fig.savefig(fig_dir / "fig6_coverage_vs_cost.png")
     plt.close(fig)
