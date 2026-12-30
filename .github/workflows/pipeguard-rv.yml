@@ -12,6 +12,10 @@ on:
       - 'projects/pipeguard-rv/**'
       - '.github/workflows/pipeguard-rv.yml'
 
+concurrency:
+  group: pipeguard-rv-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   pipeguard-rv-verify:
     name: Snapshot Regression, B0 Equivalence, Lint & Synthesis
