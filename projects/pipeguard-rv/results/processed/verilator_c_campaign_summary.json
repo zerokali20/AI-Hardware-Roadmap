@@ -1,0 +1,663 @@
+{
+  "campaign": "verilator_c_benchmarks",
+  "elapsed_sec": 75.07,
+  "benchmarks": [
+    "crc8",
+    "insertion_sort",
+    "binary_search",
+    "iot_pid_ctrl",
+    "state_machine"
+  ],
+  "configs": {
+    "b0": {
+      "config": "B0",
+      "fault_free": {
+        "fault_free_runs": 5,
+        "fault_free_cycles": 3306,
+        "false_positives": 0,
+        "fpr_pct": 0.0
+      },
+      "total_trials": 270,
+      "masked": 43,
+      "benign_detected": 0,
+      "relevant_deviations": 227,
+      "detected_deviations": 0,
+      "undetected_deviations": 227,
+      "undetected_sdc": 52,
+      "undetected_crash_hang": 65,
+      "undetected_cf_only": 110,
+      "coverage_pct": 0.0,
+      "latency_mean": null,
+      "latency_min": null,
+      "latency_max": null,
+      "by_class": {
+        "pc": {
+          "relevant": 112,
+          "detected": 0,
+          "masked": 8,
+          "coverage_pct": 0.0
+        },
+        "branch_control": {
+          "relevant": 32,
+          "detected": 0,
+          "masked": 28,
+          "coverage_pct": 0.0
+        },
+        "pipeline_control": {
+          "relevant": 83,
+          "detected": 0,
+          "masked": 7,
+          "coverage_pct": 0.0
+        }
+      },
+      "by_bench": {
+        "crc8": {
+          "relevant": 45,
+          "detected": 0,
+          "masked": 9,
+          "coverage_pct": 0.0
+        },
+        "insertion_sort": {
+          "relevant": 47,
+          "detected": 0,
+          "masked": 7,
+          "coverage_pct": 0.0
+        },
+        "binary_search": {
+          "relevant": 47,
+          "detected": 0,
+          "masked": 7,
+          "coverage_pct": 0.0
+        },
+        "iot_pid_ctrl": {
+          "relevant": 45,
+          "detected": 0,
+          "masked": 9,
+          "coverage_pct": 0.0
+        },
+        "state_machine": {
+          "relevant": 43,
+          "detected": 0,
+          "masked": 11,
+          "coverage_pct": 0.0
+        }
+      },
+      "by_scenario": {
+        "pc_misalign_1b": {
+          "relevant": 30,
+          "detected": 0,
+          "masked": 0,
+          "coverage_pct": 0.0
+        },
+        "pc_oob_1b": {
+          "relevant": 30,
+          "detected": 0,
+          "masked": 0,
+          "coverage_pct": 0.0
+        },
+        "pc_aligned_jump_1b": {
+          "relevant": 25,
+          "detected": 0,
+          "masked": 5,
+          "coverage_pct": 0.0
+        },
+        "pc_multibit_2b": {
+          "relevant": 27,
+          "detected": 0,
+          "masked": 3,
+          "coverage_pct": 0.0
+        },
+        "branch_taken_1b": {
+          "relevant": 30,
+          "detected": 0,
+          "masked": 0,
+          "coverage_pct": 0.0
+        },
+        "branch_target_aligned_1b": {
+          "relevant": 2,
+          "detected": 0,
+          "masked": 28,
+          "coverage_pct": 0.0
+        },
+        "load_use_stall_1b": {
+          "relevant": 30,
+          "detected": 0,
+          "masked": 0,
+          "coverage_pct": 0.0
+        },
+        "pc_stall_1b": {
+          "relevant": 28,
+          "detected": 0,
+          "masked": 2,
+          "coverage_pct": 0.0
+        },
+        "id_ex_flush_3cyc": {
+          "relevant": 25,
+          "detected": 0,
+          "masked": 5,
+          "coverage_pct": 0.0
+        }
+      }
+    },
+    "m0": {
+      "config": "M0",
+      "fault_free": {
+        "fault_free_runs": 5,
+        "fault_free_cycles": 3306,
+        "false_positives": 0,
+        "fpr_pct": 0.0
+      },
+      "total_trials": 270,
+      "masked": 43,
+      "benign_detected": 0,
+      "relevant_deviations": 227,
+      "detected_deviations": 61,
+      "undetected_deviations": 166,
+      "undetected_sdc": 52,
+      "undetected_crash_hang": 4,
+      "undetected_cf_only": 110,
+      "coverage_pct": 26.87,
+      "latency_mean": 4.7,
+      "latency_min": 1,
+      "latency_max": 227,
+      "by_class": {
+        "pc": {
+          "relevant": 112,
+          "detected": 60,
+          "masked": 8,
+          "coverage_pct": 53.57
+        },
+        "branch_control": {
+          "relevant": 32,
+          "detected": 0,
+          "masked": 28,
+          "coverage_pct": 0.0
+        },
+        "pipeline_control": {
+          "relevant": 83,
+          "detected": 1,
+          "masked": 7,
+          "coverage_pct": 1.2
+        }
+      },
+      "by_bench": {
+        "crc8": {
+          "relevant": 45,
+          "detected": 12,
+          "masked": 9,
+          "coverage_pct": 26.67
+        },
+        "insertion_sort": {
+          "relevant": 47,
+          "detected": 12,
+          "masked": 7,
+          "coverage_pct": 25.53
+        },
+        "binary_search": {
+          "relevant": 47,
+          "detected": 13,
+          "masked": 7,
+          "coverage_pct": 27.66
+        },
+        "iot_pid_ctrl": {
+          "relevant": 45,
+          "detected": 12,
+          "masked": 9,
+          "coverage_pct": 26.67
+        },
+        "state_machine": {
+          "relevant": 43,
+          "detected": 12,
+          "masked": 11,
+          "coverage_pct": 27.91
+        }
+      },
+      "by_scenario": {
+        "pc_misalign_1b": {
+          "relevant": 30,
+          "detected": 30,
+          "masked": 0,
+          "coverage_pct": 100.0
+        },
+        "pc_oob_1b": {
+          "relevant": 30,
+          "detected": 30,
+          "masked": 0,
+          "coverage_pct": 100.0
+        },
+        "pc_aligned_jump_1b": {
+          "relevant": 25,
+          "detected": 0,
+          "masked": 5,
+          "coverage_pct": 0.0
+        },
+        "pc_multibit_2b": {
+          "relevant": 27,
+          "detected": 0,
+          "masked": 3,
+          "coverage_pct": 0.0
+        },
+        "branch_taken_1b": {
+          "relevant": 30,
+          "detected": 0,
+          "masked": 0,
+          "coverage_pct": 0.0
+        },
+        "branch_target_aligned_1b": {
+          "relevant": 2,
+          "detected": 0,
+          "masked": 28,
+          "coverage_pct": 0.0
+        },
+        "load_use_stall_1b": {
+          "relevant": 30,
+          "detected": 0,
+          "masked": 0,
+          "coverage_pct": 0.0
+        },
+        "pc_stall_1b": {
+          "relevant": 28,
+          "detected": 0,
+          "masked": 2,
+          "coverage_pct": 0.0
+        },
+        "id_ex_flush_3cyc": {
+          "relevant": 25,
+          "detected": 1,
+          "masked": 5,
+          "coverage_pct": 4.0
+        }
+      }
+    },
+    "m1": {
+      "config": "M1",
+      "fault_free": {
+        "fault_free_runs": 5,
+        "fault_free_cycles": 3306,
+        "false_positives": 0,
+        "fpr_pct": 0.0
+      },
+      "total_trials": 270,
+      "masked": 43,
+      "benign_detected": 8,
+      "relevant_deviations": 227,
+      "detected_deviations": 97,
+      "undetected_deviations": 130,
+      "undetected_sdc": 34,
+      "undetected_crash_hang": 1,
+      "undetected_cf_only": 95,
+      "coverage_pct": 42.73,
+      "latency_mean": 3.33,
+      "latency_min": 1,
+      "latency_max": 227,
+      "by_class": {
+        "pc": {
+          "relevant": 112,
+          "detected": 96,
+          "masked": 8,
+          "coverage_pct": 85.71
+        },
+        "branch_control": {
+          "relevant": 32,
+          "detected": 0,
+          "masked": 28,
+          "coverage_pct": 0.0
+        },
+        "pipeline_control": {
+          "relevant": 83,
+          "detected": 1,
+          "masked": 7,
+          "coverage_pct": 1.2
+        }
+      },
+      "by_bench": {
+        "crc8": {
+          "relevant": 45,
+          "detected": 17,
+          "masked": 9,
+          "coverage_pct": 37.78
+        },
+        "insertion_sort": {
+          "relevant": 47,
+          "detected": 18,
+          "masked": 7,
+          "coverage_pct": 38.3
+        },
+        "binary_search": {
+          "relevant": 47,
+          "detected": 24,
+          "masked": 7,
+          "coverage_pct": 51.06
+        },
+        "iot_pid_ctrl": {
+          "relevant": 45,
+          "detected": 19,
+          "masked": 9,
+          "coverage_pct": 42.22
+        },
+        "state_machine": {
+          "relevant": 43,
+          "detected": 19,
+          "masked": 11,
+          "coverage_pct": 44.19
+        }
+      },
+      "by_scenario": {
+        "pc_misalign_1b": {
+          "relevant": 30,
+          "detected": 30,
+          "masked": 0,
+          "coverage_pct": 100.0
+        },
+        "pc_oob_1b": {
+          "relevant": 30,
+          "detected": 30,
+          "masked": 0,
+          "coverage_pct": 100.0
+        },
+        "pc_aligned_jump_1b": {
+          "relevant": 25,
+          "detected": 12,
+          "masked": 5,
+          "coverage_pct": 48.0
+        },
+        "pc_multibit_2b": {
+          "relevant": 27,
+          "detected": 24,
+          "masked": 3,
+          "coverage_pct": 88.89
+        },
+        "branch_taken_1b": {
+          "relevant": 30,
+          "detected": 0,
+          "masked": 0,
+          "coverage_pct": 0.0
+        },
+        "branch_target_aligned_1b": {
+          "relevant": 2,
+          "detected": 0,
+          "masked": 28,
+          "coverage_pct": 0.0
+        },
+        "load_use_stall_1b": {
+          "relevant": 30,
+          "detected": 0,
+          "masked": 0,
+          "coverage_pct": 0.0
+        },
+        "pc_stall_1b": {
+          "relevant": 28,
+          "detected": 0,
+          "masked": 2,
+          "coverage_pct": 0.0
+        },
+        "id_ex_flush_3cyc": {
+          "relevant": 25,
+          "detected": 1,
+          "masked": 5,
+          "coverage_pct": 4.0
+        }
+      }
+    },
+    "m2": {
+      "config": "M2",
+      "fault_free": {
+        "fault_free_runs": 5,
+        "fault_free_cycles": 3306,
+        "false_positives": 0,
+        "fpr_pct": 0.0
+      },
+      "total_trials": 270,
+      "masked": 43,
+      "benign_detected": 15,
+      "relevant_deviations": 227,
+      "detected_deviations": 195,
+      "undetected_deviations": 32,
+      "undetected_sdc": 5,
+      "undetected_crash_hang": 0,
+      "undetected_cf_only": 27,
+      "coverage_pct": 85.9,
+      "latency_mean": 1,
+      "latency_min": 1,
+      "latency_max": 1,
+      "by_class": {
+        "pc": {
+          "relevant": 112,
+          "detected": 112,
+          "masked": 8,
+          "coverage_pct": 100.0
+        },
+        "branch_control": {
+          "relevant": 32,
+          "detected": 0,
+          "masked": 28,
+          "coverage_pct": 0.0
+        },
+        "pipeline_control": {
+          "relevant": 83,
+          "detected": 83,
+          "masked": 7,
+          "coverage_pct": 100.0
+        }
+      },
+      "by_bench": {
+        "crc8": {
+          "relevant": 45,
+          "detected": 38,
+          "masked": 9,
+          "coverage_pct": 84.44
+        },
+        "insertion_sort": {
+          "relevant": 47,
+          "detected": 41,
+          "masked": 7,
+          "coverage_pct": 87.23
+        },
+        "binary_search": {
+          "relevant": 47,
+          "detected": 41,
+          "masked": 7,
+          "coverage_pct": 87.23
+        },
+        "iot_pid_ctrl": {
+          "relevant": 45,
+          "detected": 39,
+          "masked": 9,
+          "coverage_pct": 86.67
+        },
+        "state_machine": {
+          "relevant": 43,
+          "detected": 36,
+          "masked": 11,
+          "coverage_pct": 83.72
+        }
+      },
+      "by_scenario": {
+        "pc_misalign_1b": {
+          "relevant": 30,
+          "detected": 30,
+          "masked": 0,
+          "coverage_pct": 100.0
+        },
+        "pc_oob_1b": {
+          "relevant": 30,
+          "detected": 30,
+          "masked": 0,
+          "coverage_pct": 100.0
+        },
+        "pc_aligned_jump_1b": {
+          "relevant": 25,
+          "detected": 25,
+          "masked": 5,
+          "coverage_pct": 100.0
+        },
+        "pc_multibit_2b": {
+          "relevant": 27,
+          "detected": 27,
+          "masked": 3,
+          "coverage_pct": 100.0
+        },
+        "branch_taken_1b": {
+          "relevant": 30,
+          "detected": 0,
+          "masked": 0,
+          "coverage_pct": 0.0
+        },
+        "branch_target_aligned_1b": {
+          "relevant": 2,
+          "detected": 0,
+          "masked": 28,
+          "coverage_pct": 0.0
+        },
+        "load_use_stall_1b": {
+          "relevant": 30,
+          "detected": 30,
+          "masked": 0,
+          "coverage_pct": 100.0
+        },
+        "pc_stall_1b": {
+          "relevant": 28,
+          "detected": 28,
+          "masked": 2,
+          "coverage_pct": 100.0
+        },
+        "id_ex_flush_3cyc": {
+          "relevant": 25,
+          "detected": 25,
+          "masked": 5,
+          "coverage_pct": 100.0
+        }
+      }
+    },
+    "m3": {
+      "config": "M3",
+      "fault_free": {
+        "fault_free_runs": 5,
+        "fault_free_cycles": 3306,
+        "false_positives": 0,
+        "fpr_pct": 0.0
+      },
+      "total_trials": 270,
+      "masked": 43,
+      "benign_detected": 15,
+      "relevant_deviations": 227,
+      "detected_deviations": 227,
+      "undetected_deviations": 0,
+      "undetected_sdc": 0,
+      "undetected_crash_hang": 0,
+      "undetected_cf_only": 0,
+      "coverage_pct": 100.0,
+      "latency_mean": 1,
+      "latency_min": 1,
+      "latency_max": 1,
+      "by_class": {
+        "pc": {
+          "relevant": 112,
+          "detected": 112,
+          "masked": 8,
+          "coverage_pct": 100.0
+        },
+        "branch_control": {
+          "relevant": 32,
+          "detected": 32,
+          "masked": 28,
+          "coverage_pct": 100.0
+        },
+        "pipeline_control": {
+          "relevant": 83,
+          "detected": 83,
+          "masked": 7,
+          "coverage_pct": 100.0
+        }
+      },
+      "by_bench": {
+        "crc8": {
+          "relevant": 45,
+          "detected": 45,
+          "masked": 9,
+          "coverage_pct": 100.0
+        },
+        "insertion_sort": {
+          "relevant": 47,
+          "detected": 47,
+          "masked": 7,
+          "coverage_pct": 100.0
+        },
+        "binary_search": {
+          "relevant": 47,
+          "detected": 47,
+          "masked": 7,
+          "coverage_pct": 100.0
+        },
+        "iot_pid_ctrl": {
+          "relevant": 45,
+          "detected": 45,
+          "masked": 9,
+          "coverage_pct": 100.0
+        },
+        "state_machine": {
+          "relevant": 43,
+          "detected": 43,
+          "masked": 11,
+          "coverage_pct": 100.0
+        }
+      },
+      "by_scenario": {
+        "pc_misalign_1b": {
+          "relevant": 30,
+          "detected": 30,
+          "masked": 0,
+          "coverage_pct": 100.0
+        },
+        "pc_oob_1b": {
+          "relevant": 30,
+          "detected": 30,
+          "masked": 0,
+          "coverage_pct": 100.0
+        },
+        "pc_aligned_jump_1b": {
+          "relevant": 25,
+          "detected": 25,
+          "masked": 5,
+          "coverage_pct": 100.0
+        },
+        "pc_multibit_2b": {
+          "relevant": 27,
+          "detected": 27,
+          "masked": 3,
+          "coverage_pct": 100.0
+        },
+        "branch_taken_1b": {
+          "relevant": 30,
+          "detected": 30,
+          "masked": 0,
+          "coverage_pct": 100.0
+        },
+        "branch_target_aligned_1b": {
+          "relevant": 2,
+          "detected": 2,
+          "masked": 28,
+          "coverage_pct": 100.0
+        },
+        "load_use_stall_1b": {
+          "relevant": 30,
+          "detected": 30,
+          "masked": 0,
+          "coverage_pct": 100.0
+        },
+        "pc_stall_1b": {
+          "relevant": 28,
+          "detected": 28,
+          "masked": 2,
+          "coverage_pct": 100.0
+        },
+        "id_ex_flush_3cyc": {
+          "relevant": 25,
+          "detected": 25,
+          "masked": 5,
+          "coverage_pct": 100.0
+        }
+      }
+    }
+  }
+}

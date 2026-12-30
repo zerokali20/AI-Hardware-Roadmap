@@ -24,6 +24,8 @@ results/processed/*
 !results/processed/baseline_regression_summary.csv
 !results/processed/campaign_summary_*.csv
 !results/processed/campaign_summary_*.json
+!results/processed/verilator_c_campaign_summary.csv
+!results/processed/verilator_c_campaign_summary.json
 results/synthesis/*.blif
 results/synthesis/*.json
 results/synthesis/*.log

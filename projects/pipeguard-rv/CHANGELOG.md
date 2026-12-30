@@ -5,6 +5,20 @@ Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [1.2.0] — 2026-12-30 — Real Bare-Metal RV32I C Workloads & Verilator Fault-Injection Campaign
+
+### Added
+- `sw/` (`crt0.S`, `link.ld`, `bin2hex.py`, `Makefile`, `benchmarks/{crc8,insertion_sort,binary_search,iot_pid_ctrl,state_machine}.c`): Bare-metal RV32I C runtime and 5 compiled C benchmarks (`riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -Os`).
+- `sim/verilator/` (`tb_pipeguard_verilator.sv`, `sim_main.cpp`, `Makefile`, `run_c_benchmarks.py`, `run_verilator_campaign.py`): Zero-RTL-edit Verilator 5.020 C++ simulation and `force`/`release` fault-injection harness across `B0..M3`.
+- `Makefile` targets `verilator-c` and `verilator-campaign`.
+- `results/processed/verilator_c_campaign_summary.{csv,json}`, `results/raw/verilator_c_fault_campaign.md`.
+
+### Verified
+- `make verilator-c`: **25/25 PASS** (5 compiled C benchmarks × 5 configs `B0..M3`), exact bit-for-bit match against native host GCC, `0.00%` FPR (`3,306` cycles/config).
+- `make verilator-campaign` (1,350 trials, $N=227$ relevant deviations, 75.07s): `B0` 0.00% (52 SDC, 65 crash/hang), `M0` 26.87% (52 SDC, 4 crash/hang), `M1` 42.73% (34 SDC, 1 crash/hang), `M2` 85.90% (5 SDC, 0 crash/hang), `M3` **100.00%** (0 SDC, 0 crash/hang), `0.00%` FPR across all configs.
+
+---
+
 ## [1.1.0] — 2026-11-30 — Research Extensions: `M3` Independent Branch-Intent Monitor & Multi-Bit / Persistent Faults
 
 ### Added

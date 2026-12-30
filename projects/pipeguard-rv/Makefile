@@ -203,10 +203,19 @@ reproduce:
 	@echo "=== PipeGuard-RV: Full End-to-End Reproduction ==="
 	bash $(PROJECT)/scripts/reproduce_all.sh
 
+verilator-c:
+	@echo "=== PipeGuard-RV: Bare-Metal C Benchmarks on Verilator (B0..M3) ==="
+	$(MAKE) -C $(PROJECT)/sim/verilator run
+
+verilator-campaign:
+	@echo "=== PipeGuard-RV: Fast Verilator Fault-Injection Campaign on C Benchmarks ==="
+	$(MAKE) -C $(PROJECT)/sim/verilator campaign
+
 clean:
 	@echo "=== Cleaning PipeGuard-RV build artefacts ==="
 	rm -rf $(TB_DIR)/sim_build $(TB_DIR)/results $(TB_DIR)/baseline/sim_build \
-	       $(TB_DIR)/baseline/results $(TB_DIR)/baseline/logs $(PROJECT)/sim_build $(PROJECT)/build
+	       $(TB_DIR)/baseline/results $(TB_DIR)/baseline/logs $(PROJECT)/sim_build $(PROJECT)/build \
+	       $(PROJECT)/sw/build $(PROJECT)/sim/verilator/build
 	find $(PROJECT) -name "__pycache__" -type d -exec rm -rf {} + 2>/dev/null || true
 	find $(PROJECT) -name "*.pyc" -delete 2>/dev/null || true
 	find $(PROJECT) -name "*.vcd" -delete 2>/dev/null || true
